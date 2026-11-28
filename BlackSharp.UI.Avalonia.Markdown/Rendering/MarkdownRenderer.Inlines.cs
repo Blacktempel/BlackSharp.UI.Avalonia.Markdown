@@ -171,14 +171,7 @@ namespace BlackSharp.UI.Avalonia.Markdown.Rendering
             var label = new TextBlock { TextWrapping = TextWrapping.Wrap, IsHitTestVisible = false };
             AddInlines(label.Inlines!, node.ChildNodes, true);
 
-            // The transparent border gives the entire label a hit surface for the button.
-            var button = new HyperlinkButton
-            {
-                Content   = new Border { Background = Brushes.Transparent, Child = label },
-                Padding   = new Thickness(0),
-                MinHeight = 0,
-                MinWidth  = 0,
-            };
+            var button = new MarkdownLinkButton(label);
 
             ConstrainWidth(button);
             button.Classes.Add("markdown-link");

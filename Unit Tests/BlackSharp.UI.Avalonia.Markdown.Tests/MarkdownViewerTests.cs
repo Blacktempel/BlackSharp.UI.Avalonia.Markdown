@@ -473,6 +473,57 @@ namespace BlackSharp.UI.Avalonia.Markdown.Tests
         }
 
         /// <summary>
+        /// Verifies that link labels share the baseline of the surrounding text.
+        /// </summary>
+        /// <param name="scaling">The headless window's display scale.</param>
+        /// <param name="fontSize">The preview font size in DIPs.</param>
+        /// <param name="linkText">The Markdown content of the link label.</param>
+        [AvaloniaTheory]
+        [InlineData(1.0, 14.0, "Versions")]
+        [InlineData(1.25, 17.0, "`1.2.2...1.2.3`")]
+        [InlineData(1.5, 21.0, "`1.2.2...1.2.3`")]
+        [InlineData(2.0, 28.0, "Versions")]
+        public void InlineLinksAlignWithParagraphText(double scaling, double fontSize, string linkText)
+        {
+            // Arrange
+            var viewer = new GitHubMarkdownViewer
+            {
+                Text     = $"**Full Changelog**: [{linkText}](https://example.com/versions)",
+                FontSize = fontSize,
+            };
+
+            var window = Show(viewer);
+
+            try
+            {
+                window.SetRenderScaling(scaling);
+
+                // Act
+                using var frame = window.CaptureRenderedFrame();
+
+                var paragraph = Assert.Single(viewer   .GetVisualDescendants().OfType<SelectableTextBlock>());
+                var link      = Assert.Single(paragraph.GetVisualDescendants().OfType<HyperlinkButton    >());
+                var label     = Assert.Single(link     .GetVisualDescendants().OfType<TextBlock          >());
+
+                var paragraphBaseline = Assert.Single(paragraph.TextLayout.TextLines).Baseline + paragraph.Padding.Top;
+                var labelBaseline     = Assert.Single(label    .TextLayout.TextLines).Baseline + label    .Padding.Top;
+
+                var labelBaselineInParagraph = label.TranslatePoint(new Point(0, labelBaseline), paragraph);
+
+                // Assert
+                Assert.Equal(paragraph.FontSize, label.FontSize);
+
+                Assert.NotNull(labelBaselineInParagraph);
+
+                Assert.InRange(Math.Abs(labelBaselineInParagraph.Value.Y - paragraphBaseline), 0, 1 / scaling);
+            }
+            finally
+            {
+                window.Close();
+            }
+        }
+
+        /// <summary>
         /// Compares the painted checkbox and first-line text pixels at the requested display scale.
         /// </summary>
         /// <param name="scaling">The headless window's display scale.</param>
