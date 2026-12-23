@@ -7,7 +7,7 @@
 [![NuGet](https://img.shields.io/nuget/v/BlackSharp.UI.Avalonia.Markdown?label=NuGet)](https://www.nuget.org/packages/BlackSharp.UI.Avalonia.Markdown/)
 [![NuGet downloads](https://img.shields.io/nuget/dt/BlackSharp.UI.Avalonia.Markdown?label=Downloads)](https://www.nuget.org/packages/BlackSharp.UI.Avalonia.Markdown/)
 
-[![.NET](https://img.shields.io/badge/.NET-8%20%7C%209%20%7C%2010-512BD4?logo=dotnet&logoColor=white)](#requirements)
+[![.NET](https://img.shields.io/badge/.NET-8%20%7C%2010%20%7C%2011-512BD4?logo=dotnet&logoColor=white)](#requirements)
 [![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Blacktempel)
 [![PayPal](https://img.shields.io/badge/PayPal-Donate-003087?logo=paypal&logoColor=white)](https://paypal.me/Blacktempel)
 [![License](https://img.shields.io/badge/License-MPL--2.0-FF7518)](LICENSE)
